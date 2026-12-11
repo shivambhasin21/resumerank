@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Screen resumes{% endblock %}
+{% block content %}
+<div class="page-head">
+    <div>
+        <h1>Screen resumes</h1>
+        <p>Pick a role or paste a job description, add your resumes, and get a ranked shortlist. <a href="/scoring">How scoring works</a></p>
+    </div>
+</div>
+
+<form action="/screen" method="POST" enctype="multipart/form-data">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+    <div class="card">
+        <h2>Job description</h2>
+        <div class="chips" role="group" aria-label="Quick role presets">
+            {% for title, description in popular_jobs.items() %}
+                <button type="button" class="demo-job" data-job-title="{{ title }}" data-job-description="{{ description }}">{{ title }}</button>
+            {% endfor %}
+        </div>
+        <label for="job_description">Paste or edit the job description</label>
+        <textarea id="job_description" name="job_description" rows="6" placeholder="Describe the role, required skills and experience.">{{ request.form.get('job_description', '') }}</textarea>
+    </div>
+
+    <div class="card">
+        <h2>Resumes</h2>
+        <label class="dropzone" for="resumes">
+            <strong>Drop resumes here or click to browse</strong>
+            <span>PDF, DOCX or TXT. Add as many as you like.</span>
+            <input type="file" id="resumes" name="resumes" multiple accept=".txt,.pdf,.docx" required aria-required="true">
+        </label>
+        <ul class="file-list" aria-live="polite"></ul>
+        <button type="submit" class="btn-primary btn-lg">Screen resumes</button>
+    </div>
+</form>
+{% endblock %}

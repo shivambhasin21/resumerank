@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}How scoring works{% endblock %}
+{% block content %}
+<div class="page-head">
+    <div>
+        <h1>How scoring works</h1>
+        <p>Every resume gets a score from 0 to 100 against the job description you give it.</p>
+    </div>
+    <a class="btn btn-primary" href="/screen">Screen resumes</a>
+</div>
+
+<div class="rules">
+    <section class="card">
+        <h2>Fit bands</h2>
+        {% for band in bands %}
+        <div class="band-row">
+            <div><span class="status {{ band.css }}">{{ band.name }}</span></div>
+            <div class="range">{{ band.low }}&ndash;{{ band.high }}</div>
+            <div>{{ band.meaning }}</div>
+        </div>
+        {% endfor %}
+    </section>
+
+    <section class="card">
+        <h2>What makes up the score</h2>
+        {% for name, weight, text in weights %}
+        <div class="weight-row">
+            <div><strong>{{ name }}</strong></div>
+            <div><p>{{ text }}</p><div class="bar" style="margin-top:.4rem"><b data-w="{{ weight }}"></b></div></div>
+            <div class="num">{{ weight }}%</div>
+        </div>
+        {% endfor %}
+    </section>
+
+    <section class="card">
+        <h2>Skill and soft skill rules</h2>
+        <ul class="rule-list">
+            <li>The job description is checked against a list of <strong>{{ skill_count }} skills</strong>. Common spellings and plurals count as the same skill, such as "dashboard" and "dashboards", or "C#" and "csharp".</li>
+            <li>The skills score is the share of the job's required skills that also appear in the resume.</li>
+            <li>Experience and education points count in proportion to that skill match, so a resume with no matching skills can't score well on padding alone.</li>
+            <li><strong>Years of experience</strong> are read from phrases such as "5 years" or "3+ yrs". If the job asks for a number of years, the resume earns full credit for meeting it and part credit for less. If the job names none, more years earn more, up to a limit.</li>
+            <li>A resume that matches none of the required skills is never rated above Reject.</li>
+            <li>If the job names no skills from the list, the skills score comes from how many of the job's distinctive words the resume covers.</li>
+            <li><strong>Soft skills</strong> are listed as matched or missing but don't change the score when the job also names technical skills. If a job names only soft skills, they count.</li>
+        </ul>
+        <p class="hint" style="margin-top:1rem">Soft skills:</p>
+        <div class="result-tags">{% for s in soft_skills %}<span class="tag soft">{{ s }}</span>{% endfor %}</div>
+    </section>
+</div>
+{% endblock %}

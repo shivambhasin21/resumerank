@@ -1,0 +1,28 @@
+EMMA JOHNSON
+Web Developer
+
+SUMMARY
+Front-end and back-end developer with 3 years of experience building responsive web applications using HTML, CSS, JavaScript, React, Node.js, and REST APIs. Skilled in UI implementation, debugging, and deployment workflows.
+
+SKILLS
+HTML, CSS, JavaScript, React, Node.js, Express, REST APIs, Git, Bootstrap, Responsive Design, Testing, Figma
+
+EXPERIENCE
+Front-End Developer | PixelCraft Studio | 2022 - 2025
+- Built responsive interfaces for marketing and client dashboards using HTML, CSS, and JavaScript.
+- Collaborated with design teams using Figma and implemented polished UI components.
+- Improved accessibility and mobile responsiveness across major web pages.
+- Integrated REST APIs and optimized application performance.
+
+PROJECTS
+E-Commerce Dashboard
+- Created a React-based dashboard for tracking product metrics and user activity.
+- Integrated API endpoints for inventory, users, and orders.
+- Improved page load speed and responsiveness across devices.
+
+EDUCATION
+Bachelor of Computer Applications
+
+CERTIFICATIONS
+Full Stack Web Development Bootcamp
+React Developer Certificate

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}ResumeRank{% endblock %} | ResumeRank</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    {% block nav %}
+    <header class="nav">
+        <div class="nav-inner">
+            <a class="brand" href="{{ url_for('roles') }}">
+                <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#f4b73f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4.5 4.5L19 7"/></svg></span>
+                ResumeRank
+            </a>
+            <nav class="nav-links" aria-label="Main">
+                <a href="/roles" {% if request.path == '/roles' %}class="active"{% endif %}>Roles</a>
+                <a href="/screen" {% if request.path == '/screen' %}class="active"{% endif %}>Screen</a>
+                <a href="/dashboard" {% if request.path == '/dashboard' %}class="active"{% endif %}>Dashboard</a>
+                <a href="/scoring" {% if request.path == '/scoring' %}class="active"{% endif %}>Scoring</a>
+                <a href="/history" {% if request.path == '/history' or request.path.startswith('/candidate') %}class="active"{% endif %}>History</a>
+            </nav>
+            <div class="profile-menu">
+                <button class="profile-toggle" type="button" aria-label="Profile menu" aria-haspopup="true">
+                    <span class="avatar">{{ (session.get('username') or 'U')[0]|upper }}</span>
+                    {{ session.get('username') or 'Profile' }}
+                </button>
+                <div class="profile-dropdown">
+                    <form action="/logout" method="POST">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                        <button type="submit">Log out</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </header>
+    {% endblock %}
+
+    {% block body %}
+    <main class="page">
+        {% if error %}<div class="alert" role="alert">{{ error }}</div>{% endif %}
+        {% block content %}{% endblock %}
+    </main>
+    {% endblock %}
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign up | ResumeRank</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+<div class="auth">
+    {% include "_auth_side.html" %}
+    <main class="auth-main">
+        <div class="auth-box">
+            <h1>Create your account</h1>
+            <p class="sub">Start screening resumes in under a minute.</p>
+
+            {% if error %}<div class="alert" role="alert">{{ error }}</div>{% endif %}
+
+            <form action="/signup" method="POST">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" minlength="3" autocomplete="username" required autofocus>
+                <p class="hint">3-30 characters: letters, numbers, _ . -</p>
+
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" minlength="8" maxlength="128" autocomplete="new-password" required>
+                <p class="hint">At least 8 characters.</p>
+
+                <label for="confirm_password">Confirm password</label>
+                <input type="password" id="confirm_password" name="confirm_password" autocomplete="new-password" required>
+
+                <button type="submit" class="btn-block btn-lg">Sign up</button>
+            </form>
+            <p class="auth-alt">Already have an account? <a href="{{ url_for('login') }}">Log in</a></p>
+        </div>
+    </main>
+</div>
+</body>
+</html>

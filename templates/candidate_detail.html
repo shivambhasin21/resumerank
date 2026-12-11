@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}{{ item.candidate_name }}{% endblock %}
+{% block content %}
+<p><a href="/history">&larr; Back to history</a></p>
+<div class="page-head">
+    <div>
+        <h1>{{ item.candidate_name }}</h1>
+        <p>Screened on {{ item.created_at }}</p>
+    </div>
+    <span class="status {{ item.status.lower().replace(' ', '-') }}">{{ item.status }}</span>
+</div>
+<div class="card">
+    <dl class="detail-list">
+        <dt>Score</dt><dd class="num">{{ item.score }}%</dd>
+        <dt>Matched skills</dt><dd>{{ item.matches or 'No matches found' }}</dd>
+        <dt>Job keywords found</dt><dd>{{ item.keywords or 'No keywords extracted' }}</dd>
+        <dt>How to improve</dt><dd>{{ item.suggestion or 'No suggestion available' }}</dd>
+        <dt>Job description</dt><dd>{{ item.job_description }}</dd>
+    </dl>
+</div>
+{% endblock %}

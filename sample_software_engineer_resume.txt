@@ -1,0 +1,28 @@
+RAVI VERMA
+Software Engineer
+
+SUMMARY
+Software engineer with 4+ years of experience designing and developing enterprise software using Python, JavaScript, databases, and testing frameworks. Strong understanding of software design, debugging, and agile product delivery.
+
+SKILLS
+Python, JavaScript, Java, SQL, PostgreSQL, Git, Docker, Linux, Testing, Agile, REST APIs, Node.js
+
+EXPERIENCE
+Software Engineer | CoreStack Systems | 2021 - 2025
+- Designed and developed backend services for enterprise workflows and integrations.
+- Wrote maintainable APIs and debugging tools for production systems.
+- Worked with SQL databases and performed root-cause analysis for failures.
+- Supported Agile sprint delivery and collaborated with QA and product teams.
+
+PROJECTS
+Workflow Automation Platform
+- Built automation modules that reduced manual support tasks.
+- Integrated APIs, validation checks, and reporting features.
+- Improved deployment reliability through CI/CD and testing strategies.
+
+EDUCATION
+Bachelor of Engineering in Information Technology
+
+CERTIFICATIONS
+AWS Solutions Architect Associate
+Agile Software Development Certification

@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Screen resumes with AI{% endblock %}
+{% block nav %}
+<header class="nav">
+    <div class="nav-inner">
+        <a class="brand" href="{{ url_for('landing') }}">
+            <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#f4b73f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4.5 4.5L19 7"/></svg></span>
+            ResumeRank
+        </a>
+        <div class="nav-actions">
+            <a class="btn btn-ghost" href="{{ url_for('login') }}">Log in</a>
+            <a class="btn btn-primary" href="{{ url_for('signup') }}">Sign up free</a>
+        </div>
+    </div>
+</header>
+{% endblock %}
+{% block body %}
+<main>
+    <section class="hero">
+        <div>
+            <h1>Know who to interview before you read a single resume.</h1>
+            <p class="lead">Upload resumes, paste a job description, and ResumeRank scores every candidate on skills, experience, education and overall match.</p>
+            <div class="hero-cta">
+                <a class="btn btn-accent btn-lg" href="{{ url_for('signup') }}">Start screening free</a>
+                <a class="btn btn-ghost btn-lg" href="{{ url_for('login') }}">Log in</a>
+            </div>
+            <p class="hero-note">Works with PDF, DOCX and TXT resumes.</p>
+        </div>
+
+        <div class="rank-card" aria-label="Sample screening results">
+            <header><strong>Data Analyst shortlist</strong><span>Sample results</span></header>
+            <div class="rank-row"><span class="name">Priya S.</span><span class="score">92%</span><div class="bar"><b style="--w:92%"></b></div></div>
+            <div class="rank-row"><span class="name">Marcus L.</span><span class="score">78%</span><div class="bar"><b style="--w:78%"></b></div></div>
+            <div class="rank-row"><span class="name">Anika R.</span><span class="score">61%</span><div class="bar"><b style="--w:61%"></b></div></div>
+            <div class="rank-row"><span class="name">Tom W.</span><span class="score">34%</span><div class="bar"><b style="--w:34%"></b></div></div>
+        </div>
+    </section>
+
+    <section class="band">
+        <div class="band-inner">
+            <h2>From a pile of resumes to a ranked shortlist in three steps</h2>
+            <ol class="steps">
+                <li><h3>Choose a role</h3><p>Pick a preset from common industries, or paste your own job description.</p></li>
+                <li><h3>Upload resumes</h3><p>Drop in as many PDF, DOCX or TXT files as you have.</p></li>
+                <li><h3>Review the ranking</h3><p>See each score, the skills that matched, and what the candidate is missing.</p></li>
+            </ol>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>Built for recruiters who read a lot of resumes</h2>
+        <div class="features">
+            <div class="feature"><h3>Scores you can explain</h3><p>Every result shows how skills, experience, education and semantic match add up.</p></div>
+            <div class="feature"><h3>Clear fit levels</h3><p>Candidates are marked Excellent fit, Good fit, Borderline or Reject, so you know where to start.</p></div>
+            <div class="feature"><h3>Every screening saved</h3><p>Come back to your history and dashboard to compare candidates across roles.</p></div>
+        </div>
+    </section>
+
+    <section class="cta-final">
+        <div class="cta-box">
+            <h2>Screen your first batch of resumes today.</h2>
+            <a class="btn btn-primary btn-lg" href="{{ url_for('signup') }}">Create a free account</a>
+        </div>
+    </section>
+</main>
+<footer class="footer">ResumeRank, an AI-based resume screening system.</footer>
+{% endblock %}

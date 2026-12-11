@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Roles{% endblock %}
+{% block content %}
+<div class="page-head">
+    <div>
+        <h1>Industry roles</h1>
+        <p>Ready-to-use job descriptions for common roles across major industries.</p>
+    </div>
+</div>
+{% for industry, roles in industries.items() %}
+<section class="industry">
+    <h2>{{ industry }}</h2>
+    <div class="role-grid">
+        {% for role in roles %}
+        <article class="role-card">
+            <h3>{{ role.title }}</h3>
+            <p>{{ role.description }}</p>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+{% endfor %}
+{% endblock %}

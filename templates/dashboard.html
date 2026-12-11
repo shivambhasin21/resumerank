@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="page-head">
+    <div>
+        <h1>Dashboard</h1>
+        <p>How your candidates are scoring overall.</p>
+    </div>
+    <a class="btn btn-primary" href="/screen">Screen resumes</a>
+</div>
+
+{% if summary.total %}
+<div class="overview">
+    <section class="card overview-chart">
+        <h2>Fit levels</h2>
+        <div class="donut-row">
+            <div class="donut" style="background: {{ donut }}" role="img" aria-label="Fit level breakdown of {{ summary.total }} candidates">
+                <div class="donut-hole"><strong>{{ summary.total }}</strong><span>screened</span></div>
+            </div>
+            <ul class="fit-list">
+                {% for row in fit_rows %}
+                <li><i style="background: {{ row.color }}"></i><span>{{ row.label }}</span><b>{{ row.count }}</b><small>{{ row.pct }}%</small></li>
+                {% endfor %}
+            </ul>
+        </div>
+    </section>
+
+    <section class="card overview-avg">
+        <h2>Average score</h2>
+        <div class="avg-value">{{ average_score }}<span>%</span></div>
+        <div class="bar"><b data-w="{{ average_score }}"></b></div>
+        <p class="hint">Across all {{ summary.total }} screened resume{{ '' if summary.total == 1 else 's' }}.</p>
+    </section>
+</div>
+
+<section class="card">
+    <h2>Top candidates</h2>
+    <div class="table-wrap">
+    <table>
+        <thead><tr><th>Candidate</th><th>Score</th><th>Status</th><th>Matched skills</th></tr></thead>
+        <tbody>
+        {% for item in top %}
+        <tr>
+            <td><a href="/candidate/{{ item.id }}">{{ item.candidate_name }}</a></td>
+            <td class="num">{{ item.score }}%</td>
+            <td><span class="status {{ item.status.lower().replace(' ', '-') }}">{{ item.status }}</span></td>
+            <td>{{ item.matches or '—' }}</td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    </div>
+</section>
+
+<section class="card">
+    <h2>Latest screenings</h2>
+    <div class="table-wrap">
+    <table>
+        <thead><tr><th>Candidate</th><th>Score</th><th>Status</th><th>Date</th></tr></thead>
+        <tbody>
+        {% for item in recent %}
+        <tr>
+            <td><a href="/candidate/{{ item.id }}">{{ item.candidate_name }}</a></td>
+            <td class="num">{{ item.score }}%</td>
+            <td><span class="status {{ item.status.lower().replace(' ', '-') }}">{{ item.status }}</span></td>
+            <td>{{ item.created_at }}</td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    </div>
+    <p style="margin:1rem 0 0"><a href="/history">See full history</a></p>
+</section>
+{% else %}
+<div class="card empty"><strong>No screenings yet</strong>Your fit levels, average score and top candidates will appear here after you screen your first resumes.<br><br><a class="btn btn-primary" href="/screen">Screen resumes</a></div>
+{% endif %}
+{% endblock %}

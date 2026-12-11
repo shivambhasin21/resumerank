@@ -1,0 +1,28 @@
+PRIYA MENON
+Data Analyst
+
+SUMMARY
+Data Analyst with hands-on experience in SQL, Python, Excel, and dashboard design. Skilled in reporting, business analysis, and transforming raw data into actionable insights for stakeholders.
+
+SKILLS
+SQL, Python, Excel, Pandas, Tableau, Power BI, Data Visualization, Reporting, Business Analysis, ETL
+
+EXPERIENCE
+Junior Data Analyst | InsightWorks | 2023 - 2025
+- Built SQL queries and dashboards to track KPIs, customer retention, and revenue metrics.
+- Cleaned large datasets using Python and Excel for trend analysis.
+- Prepared weekly reports for management and operational teams.
+- Collaborated with sales and marketing teams to support business decisions.
+
+PROJECTS
+Marketing Funnel Analysis
+- Analyzed campaign performance and conversion rates using SQL and Excel.
+- Built dashboards highlighting traffic, retention, and customer behavior.
+- Identified optimization opportunities to improve performance.
+
+EDUCATION
+Bachelor of Science in Mathematics
+
+CERTIFICATIONS
+Google Data Analytics Certificate
+Tableau Desktop Specialist

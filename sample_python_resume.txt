@@ -1,0 +1,29 @@
+ALEX PATEL
+Python Developer
+
+SUMMARY
+Python developer with 3+ years of experience building REST APIs, data processing pipelines, and backend services using Flask, SQL, and cloud tools. Strong understanding of software engineering, testing, and Agile development.
+
+SKILLS
+Python, Flask, Django, SQL, PostgreSQL, MySQL, REST APIs, Git, Docker, Linux, JavaScript, HTML, CSS, Pandas, NumPy, Machine Learning, TensorFlow, AWS
+
+EXPERIENCE
+Python Developer | TechNova Solutions | 2022 - 2025
+- Developed and maintained Flask microservices for customer-facing applications.
+- Built ETL workflows and automated scripts for data cleaning and reporting.
+- Wrote SQL queries and optimized database operations for PostgreSQL.
+- Collaborated with teams using Git, Jira, and CI/CD workflows.
+- Created dashboards and internal tools with Python, JavaScript, and HTML.
+
+PROJECTS
+AI Resume Screening Platform
+- Built a Flask application to parse resumes, score candidates, and generate screening reports.
+- Implemented keyword matching, TF-IDF similarity, and structured candidate evaluation.
+- Deployed the app locally and integrated file upload support for PDF and DOCX formats.
+
+EDUCATION
+Bachelor of Technology in Computer Science
+
+CERTIFICATIONS
+AWS Certified Cloud Practitioner
+Python for Everybody Specialization

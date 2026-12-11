@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log in | ResumeRank</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+<div class="auth">
+    {% include "_auth_side.html" %}
+    <main class="auth-main">
+        <div class="auth-box">
+            <h1>Welcome back</h1>
+            <p class="sub">Log in to keep screening.</p>
+
+            {% if error %}<div class="alert" role="alert">{{ error }}</div>{% endif %}
+
+            <form action="/login" method="POST">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" autocomplete="username" required autofocus>
+
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" autocomplete="current-password" required>
+
+                <button type="submit" class="btn-block btn-lg">Log in</button>
+            </form>
+            <p class="auth-alt">New here? <a href="{{ url_for('signup') }}">Create an account</a></p>
+        </div>
+    </main>
+</div>
+</body>
+</html>

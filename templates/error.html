@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}{{ heading }}{% endblock %}
+{% block nav %}
+<header class="nav">
+    <div class="nav-inner">
+        <a class="brand" href="{{ url_for('landing') }}">
+            <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#f4b73f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4.5 4.5L19 7"/></svg></span>
+            ResumeRank
+        </a>
+    </div>
+</header>
+{% endblock %}
+{% block content %}
+<div class="card empty" style="max-width:520px;margin:3rem auto;">
+    <strong>{{ heading }}</strong>
+    {{ message }}<br><br>
+    <a class="btn btn-primary" href="{{ url_for('landing') }}">{{ action or 'Go to the home page' }}</a>
+</div>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}History{% endblock %}
+{% block content %}
+<div class="page-head">
+    <div>
+        <h1>Screening history</h1>
+        <p>Every resume you have screened, newest first.</p>
+    </div>
+</div>
+{% include "_status_legend.html" %}
+{% if screenings %}
+<div class="card table-wrap" style="padding:.5rem">
+<table>
+    <thead><tr><th>ID</th><th>Candidate</th><th>Score</th><th>Status</th><th>Matched skills</th><th>Keywords</th><th>Date</th></tr></thead>
+    <tbody>
+    {% for item in screenings %}
+    <tr>
+        <td class="num">{{ item.id }}</td>
+        <td><a href="/candidate/{{ item.id }}">{{ item.candidate_name }}</a></td>
+        <td class="num">{{ item.score }}%</td>
+        <td><span class="status {{ item.status.lower().replace(' ', '-') }}">{{ item.status }}</span></td>
+        <td>{{ item.matches or '—' }}</td>
+        <td>{{ item.keywords or '—' }}</td>
+        <td>{{ item.created_at }}</td>
+    </tr>
+    {% endfor %}
+    </tbody>
+</table>
+</div>
+{% else %}
+<div class="card empty"><strong>No resumes screened yet</strong>Results will be listed here after your first screening.<br><br><a class="btn btn-primary" href="/screen">Screen resumes</a></div>
+{% endif %}
+{% endblock %}
